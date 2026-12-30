@@ -1,0 +1,89 @@
+{
+  "dataset_size": 6000,
+  "train_size": 4799,
+  "test_size": 1201,
+  "overall_default_rate_pct": 14.22,
+  "information_value_ranking": {
+    "past_30dpd_count": 0.4393,
+    "dti_ratio": 0.3057,
+    "credit_utilization": 0.2259,
+    "monthly_income_mn_vnd": 0.1293,
+    "casa_avg_balance_mn_vnd": 0.0913,
+    "credit_history_months": 0.0442,
+    "employment_years": 0.0261,
+    "age": 0.0039
+  },
+  "selected_features_iv_gte_002": [
+    "past_30dpd_count",
+    "dti_ratio",
+    "credit_utilization",
+    "monthly_income_mn_vnd",
+    "casa_avg_balance_mn_vnd",
+    "credit_history_months",
+    "employment_years"
+  ],
+  "models_benchmark": {
+    "woe_weighted_logistic_scorecard": {
+      "roc_auc": 0.7372,
+      "ks_statistic": 0.3813,
+      "accuracy_pct": 69.94,
+      "precision_pct": 27.38,
+      "recall_pct": 67.25,
+      "f1_score_pct": 38.92,
+      "top_20pct_default_capture_rate_pct": 45.61,
+      "confusion_matrix": {
+        "tp": 115,
+        "fp": 305,
+        "tn": 725,
+        "fn": 56
+      }
+    },
+    "boosted_decision_stumps_25": {
+      "roc_auc": 0.7299,
+      "ks_statistic": 0.3754,
+      "accuracy_pct": 69.86,
+      "precision_pct": 27.21,
+      "recall_pct": 66.67,
+      "f1_score_pct": 38.64,
+      "top_20pct_default_capture_rate_pct": 45.03,
+      "confusion_matrix": {
+        "tp": 114,
+        "fp": 305,
+        "tn": 725,
+        "fn": 57
+      }
+    }
+  },
+  "scorecard_risk_tiers_test_set": [
+    {
+      "tier_label": "Tier E: High Risk (<520)",
+      "applicants": 436,
+      "defaults": 117,
+      "default_rate_pct": 26.83
+    },
+    {
+      "tier_label": "Tier D: Subprime Watch (520-569)",
+      "applicants": 293,
+      "defaults": 30,
+      "default_rate_pct": 10.24
+    },
+    {
+      "tier_label": "Tier C: Near-Prime (570-619)",
+      "applicants": 286,
+      "defaults": 14,
+      "default_rate_pct": 4.9
+    },
+    {
+      "tier_label": "Tier B: Prime (620-669)",
+      "applicants": 155,
+      "defaults": 10,
+      "default_rate_pct": 6.45
+    },
+    {
+      "tier_label": "Tier A: Super-Prime (670+)",
+      "applicants": 31,
+      "defaults": 0,
+      "default_rate_pct": 0.0
+    }
+  ]
+}
